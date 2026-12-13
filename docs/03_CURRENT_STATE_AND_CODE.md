@@ -99,7 +99,7 @@ class Config:
 3. Confirm the current branch with `git branch`.
 4. Tracker start date is 2026-12-07; re-baseline if the pace differs.
 
-STATE UPDATE: Task 0b (docs into repo)
+**##STATE UPDATE: Task 0b (docs into repo)**
 
 (1) 02_STEP_BY_STEP_ROADMAP.md
 - Add under Phase 0: "Task 0b: docs/ folder in repo [DONE]" (branch docs/project-state, PR #2, merge commit).
