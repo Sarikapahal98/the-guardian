@@ -99,6 +99,13 @@ config.py is FIXED on feature/app-factory (blob 3f8c09f): class Config, SECRET_K
 - A folder with `__init__.py` is a package named after the folder; typos in folder names break imports.
 - Python is case-sensitive: `config` vs `Config`.
 - Long git output opens a pager showing `(END)`; press `q`.
+- A filename starting with `-` needs `--` before it (`del -- -files`). A mistyped `>` redirect can create stray files, so run `git status` before every commit.
+- Red blocks in `git diff` are trailing whitespace; `\ No newline at end of file` means the last line has no final Enter; PEP 8 wants two blank lines before a top-level class.
+- The LF/CRLF warning on Windows (autocrlf) is harmless; git converts line endings itself.
+- Close editor tabs of files that differ between branches before `git switch`; VS Code can write the old content back and create a phantom change. Before `git restore`, prove the content is committed: `git rev-parse --short <branch>:<file>` must match the hash after the dots in `git diff`'s `index` line.
+- If two diffs show the same `index a..b` hash, the file did not change (the edit was not saved).
+- A clean `git branch -d` plus a two-line graph in `git log --graph` confirms a merge commit (no squash or rebase).
+- Editing in GitHub's web editor commits straight to `main`; run `git fetch`, then `git pull` (fast-forward) before branching.
 
 ## 8. Open items
 1. Task 1 remaining: `extensions.py`, `create_app`, `run.py`, boot the app; then push `feature/app-factory` (`cc19228` is unpushed) and open the PR.
