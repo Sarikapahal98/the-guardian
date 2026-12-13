@@ -45,13 +45,14 @@ app/layover/routes.py      (empty)
 app/static/.gitkeep
 app/templates/.gitkeep
 data/.gitkeep
+docs/02_STEP_BY_STEP_ROADMAP.md
+docs/03_CURRENT_STATE_AND_CODE.md
 diagrams/.gitkeep
 tests/.gitkeep
 ```
 All Python files other than `config.py` were empty when last checked. Not tracked/ignored: `venv/`, `__pycache__/`, `*.pyc`, `.pytest_cache/`, `instance/`, `*.db`, `.env`.
 
-add docs/02_STEP_BY_STEP_ROADMAP.md and docs/03_CURRENT_STATE_AND_CODE.md (tracked on main)
-01_MASTER_BLUEPRINT.md stays in Project Knowledge only, not in the repo.
+- Docs: `docs/02_STEP_BY_STEP_ROADMAP.md` and `docs/03_CURRENT_STATE_AND_CODE.md` are tracked on `main`. `01_MASTER_BLUEPRINT.md` stays in Project Knowledge only.
 
 ## 4. Finalized configs
 `.gitignore` (verified rules; line 3 and 4 had typos that were fixed in commit `a68f48d`):
@@ -104,5 +105,3 @@ config.py is FIXED on feature/app-factory (blob 3f8c09f): class Config, SECRET_K
 2. Delete `origin/fix/project-skeleton` on GitHub and run `git fetch --prune`.
 3. Confirm the current branch with `git branch`.
 4. Tracker start date is 2026-12-07; re-baseline if the pace differs.
-
-
