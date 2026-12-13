@@ -17,10 +17,10 @@
   - `d8feac5` chore: fix app/routing names
   - `732aba5` chore: move static/ into app/ and add app/templates/
   - `fbb279c` Merge pull request #1 from fix/project-skeleton (merge commit; local `main` pulled and in sync)
-- Branches: `main`; `feature/distance-heuristic` (still at `9277be7`, no own commits, reserved for Tasks 4-5, must be updated from `main` before use); `feature/app-factory` (expected to exist for Task 1, unverified). Local `fix/project-skeleton` deleted. GitHub copy `origin/fix/project-skeleton` still listed (delete on GitHub, then `git fetch --prune`).
+  - `7552e76` Merge pull request #2 from docs/project-state (merge commit; adds `docs/`)
+  - `9bff776` last of four direct web-editor commits to `main` (`6e73694`, `bfdd73f`, `7528dce`, `9bff776`) that updated the two docs
+- Branches: `main`; `feature/app-factory` (`cc19228`, one commit ahead of `fbb279c`, unpushed, Task 1 in progress); `feature/distance-heuristic` (still at `9277be7`, reserved for Tasks 4-5, must be updated from `main` before use). Local `fix/project-skeleton` deleted; GitHub copy `origin/fix/project-skeleton` still listed (delete on GitHub, then `git fetch --prune`).
 - Conventions: commit message `type: description`; branches `feature/...` / `fix/...` / `docs/...`; PRs merged with "Create a merge commit".
-- main = 7552e76 (merge of PR #2). feature/app-factory = cc19228 (1 commit ahead of fbb279c, unpushed).
-- docs/project-state deleted locally and on GitHub. feature/distance-heuristic still at 9277be7.
 
 ## 3. Repository layout (`git ls-files` on `main`, as verified)
 ```
@@ -101,7 +101,7 @@ config.py is FIXED on feature/app-factory (blob 3f8c09f): class Config, SECRET_K
 - Long git output opens a pager showing `(END)`; press `q`.
 
 ## 8. Open items
-1. Fix `config.py` class name, rerun the verify command, commit (`feat:`), then `extensions.py`, `create_app`, `run.py`.
+1. Task 1 remaining: `extensions.py`, `create_app`, `run.py`, boot the app; then push `feature/app-factory` (`cc19228` is unpushed) and open the PR.
 2. Delete `origin/fix/project-skeleton` on GitHub and run `git fetch --prune`.
-3. Confirm the current branch with `git branch`.
-4. Tracker start date is 2026-12-07; re-baseline if the pace differs.
+3. Tracker start date is 2026-12-07; re-baseline if the pace differs.
+4. `findstr` is not recognized on this machine (`C:\Windows\System32` is probably missing from PATH); use git or VS Code search instead.
