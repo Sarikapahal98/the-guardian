@@ -10,6 +10,8 @@ Each task: **Branch** | **In** (inputs) | **Out** (expected outputs) | **Files**
 ### Task 0: SRS, roadmap, repo skeleton cleanup **[DONE]**
 - Out: SRS + 28-day roadmap, repo on GitHub, PR #1 merged (merge commit `fbb279c`) fixing `.gitignore` name, `routiing` -> `routing`, `routes.[py` -> `routes.py`, `static/` moved into `app/`, `app/templates/` added. `requirements.txt` already correct.
 - Leftover housekeeping **[TODO]**: delete `fix/project-skeleton` on GitHub, then `git fetch --prune`.
+-  "Task 0b: docs/ folder in repo [DONE]" (branch docs/project-state, PR #2, merge commit).
+-  - Phase 0 leftover: delete origin/fix/project-skeleton on GitHub, then git fetch --prune (still TODO).
 
 ## PHASE 1: Foundations (Week 1)
 ### Task 1: Flask app factory **[IN PROGRESS]** (Day 1)
@@ -19,6 +21,8 @@ Each task: **Branch** | **In** (inputs) | **Out** (expected outputs) | **Files**
 - Files: `config.py`, `app/extensions.py`, `app/__init__.py`, `run.py`.
 - Sub-steps: (a) `config.py` **BLOCKED**: verify failed with `ImportError: cannot import name 'Config'`; likely lowercase class name, user fixing. (b) `extensions.py`. (c) `create_app()`. (d) `run.py`. (e) boot the app.
 - Done when: `python config`-import check prints `sqlite:///guardian.db`; the dev server starts with no traceback (a 404 at `/` is expected, no routes yet).
+- Task 1 sub-step (a) config.py: BLOCKED -> DONE (committed cc19228, local only, not pushed).
+- Sub-steps (b) extensions.py, (c) create_app, (d) run.py, (e) boot: still TODO. Task 1 stays [IN PROGRESS].
 
 ### Task 2: Blueprints wiring (Day 2)
 - Branch: `feature/blueprints`
