@@ -9,18 +9,18 @@ Each task: **Branch** | **In** (inputs) | **Out** (expected outputs) | **Files**
 ## PHASE 0: Planning and skeleton
 ### Task 0: SRS, roadmap, repo skeleton cleanup **[DONE]**
 - Out: SRS + 28-day roadmap, repo on GitHub, PR #1 merged (merge commit `fbb279c`) fixing `.gitignore` name, `routiing` -> `routing`, `routes.[py` -> `routes.py`, `static/` moved into `app/`, `app/templates/` added. `requirements.txt` already correct.
-- Leftover housekeeping **[TODO]**: delete `fix/project-skeleton` on GitHub, then `git fetch --prune`.
+- Leftover housekeeping **[DONE]**: fix/project-skeleton deleted locally and on GitHub, pruned.
 
 ### Task 0b: docs/ folder in repo **[DONE]**
 - Out: `docs/02_STEP_BY_STEP_ROADMAP.md` and `docs/03_CURRENT_STATE_AND_CODE.md` tracked on `main` (branch `docs/project-state`, PR #2, merge commit `7552e76`). `01_MASTER_BLUEPRINT.md` stays in Project Knowledge only.
 
 ## PHASE 1: Foundations (Week 1)
-### Task 1: Flask app factory **[IN PROGRESS]** (Day 1)
+### Task 1: Flask app factory **[DONE]** (Day 1)
 - Branch: `feature/app-factory`
 - In: empty skeleton, venv active.
 - Out: `Config` class; `db = SQLAlchemy()`; `create_app(config_class=Config)`; `run.py`; app boots.
 - Files: `config.py`, `app/extensions.py`, `app/__init__.py`, `run.py`.
-- Sub-steps: (a) config.py **DONE** (commit cc19228 on feature/app-factory, local only, not pushed). (b) `extensions.py`. (c) `create_app()`. (d) `run.py`. (e) boot the app.
+- Sub-steps: (a) config.py DONE (cc19228). (b) extensions.py DONE (c22c55e). (c) create_app() DONE (5288343, style fix 050c975). (d) run.py DONE (a5ef61b). (e) first boot DONE: dev server runs, 404 at / as expected. Merged via PR #4 (merge commit 64cc76a); 837aa7f brought main (docs/) into the branch.
 - Done when: `python config`-import check prints `sqlite:///guardian.db`; the dev server starts with no traceback (a 404 at `/` is expected, no routes yet).
 
 ### Task 2: Blueprints wiring (Day 2)

@@ -19,18 +19,22 @@
   - `fbb279c` Merge pull request #1 from fix/project-skeleton (merge commit; local `main` pulled and in sync)
   - `7552e76` Merge pull request #2 from docs/project-state (merge commit; adds `docs/`)
   - `9bff776` last of four direct web-editor commits to `main` (`6e73694`, `bfdd73f`, `7528dce`, `9bff776`) that updated the two docs
-- Branches: `main`; `feature/app-factory` (`cc19228`, one commit ahead of `fbb279c`, unpushed, Task 1 in progress); `feature/distance-heuristic` (still at `9277be7`, reserved for Tasks 4-5, must be updated from `main` before use). Local `fix/project-skeleton` deleted; GitHub copy `origin/fix/project-skeleton` still listed (delete on GitHub, then `git fetch --prune`).
+  - `218ae2d` Merge pull request #3 from docs/fix-state-notes (merge commit; four docs commits refreshing the two docs)
+  - `837aa7f` merge: bring main into feature/app-factory (on the feature branch; brought docs/ in)
+  - `64cc76a` Merge pull request #4 from feature/app-factory (merge commit; Task 1: Config, db, create_app, run.py)
+- Task 1 commits on main via PR #4: `cc19228`, `c22c55e`, `5288343`, `a5ef61b`, `050c975`
+- Branches: `main` (at `64cc76a`, in sync with origin); `feature/distance-heuristic` (still at `9277be7`, reserved for Tasks 4-5, must be updated from `main` before use). `feature/app-factory` was merged and deleted locally and on GitHub. No other remote branches.
 - Conventions: commit message `type: description`; branches `feature/...` / `fix/...` / `docs/...`; PRs merged with "Create a merge commit".
 
 ## 3. Repository layout (`git ls-files` on `main`, as verified)
 ```
 .gitignore
 README.md                  (empty)
-config.py                  (Task 1 in progress, see section 5)
+config.py                  (written, Task 1)
 requirements.txt           (17 pinned packages, verified)
-run.py                     (empty)
-app/__init__.py            (empty)
-app/extensions.py          (empty)
+run.py                     (written, Task 1)
+app/__init__.py            (app/__init__.py            (written, Task 1: create_app))
+app/extensions.py          (app/extensions.py          (written, Task 1: db))
 app/models.py              (empty)
 app/routing/__init__.py    (empty)
 app/routing/distance.py    (empty)
@@ -50,7 +54,7 @@ docs/03_CURRENT_STATE_AND_CODE.md
 diagrams/.gitkeep
 tests/.gitkeep
 ```
-All Python files other than `config.py` were empty when last checked. Not tracked/ignored: `venv/`, `__pycache__/`, `*.pyc`, `.pytest_cache/`, `instance/`, `*.db`, `.env`.
+All other Python files are still empty (verified 19 Dec 2026).
 
 - Docs: `docs/02_STEP_BY_STEP_ROADMAP.md` and `docs/03_CURRENT_STATE_AND_CODE.md` are tracked on `main`. `01_MASTER_BLUEPRINT.md` stays in Project Knowledge only.
 
@@ -67,7 +71,7 @@ instance/
 ```
 
 ## 5. Code and contracts future chats must match
-**`config.py` (target, Task 1):**
+**`config.py` (written, Task 1):**
 ```python
 import os
 
@@ -77,12 +81,11 @@ class Config:
     SQLALCHEMY_DATABASE_URI = "sqlite:///guardian.db"
 ```
 - Class is named `Config` (capital C). With Flask-SQLAlchemy 3, the relative SQLite path puts `guardian.db` in `instance/`.
-config.py is FIXED on feature/app-factory (blob 3f8c09f): class Config, SECRET_KEY from env
-  with fallback, SQLALCHEMY_DATABASE_URI = "sqlite:///guardian.db", two blank lines before the class,
-  ends with a newline. Verified printing sqlite:///guardian.db. On main, config.py is still empty.
-**Planned contracts (not written yet, keep consistent):**
-- `app/extensions.py` exports `db = SQLAlchemy()`.
-- `app/__init__.py` exposes `create_app(config_class=Config)`; extensions and Blueprints are attached inside it.
+config.py is on main (blob 3f8c09f): class Config, SECRET_KEY from env with fallback, SQLALCHEMY_DATABASE_URI = "sqlite:///guardian.db", two blank lines before the class, ends with a newline. Verified printing sqlite:///guardian.db.
+**Contracts (extensions.py, create_app and run.py written in Task 1; the rest still planned, keep consistent):**
+- `app/extensions.py` exports `db = SQLAlchemy()`.  Written (c22c55e).
+- `app/__init__.py` exposes `create_app(config_class=Config)` (written, 5288343): builds `Flask(__name__)`, loads config with `app.config.from_object(config_class)`, calls `db.init_app(app)`, returns the app. Blueprints are NOT registered yet (Task 2).
+- `run.py` calls `create_app()` at module level and runs `app.run(debug=True)` under `if __name__ == "__main__":` (written, a5ef61b).
 - Blueprint names: `routing`, `chatbot`, `layover`; imports like `from app.routing import ...`.
 - Models: `Trip`, `Leg`, `Itinerary` in `app/models.py` (legs separate from itineraries); fields defined in Task 3.
 - Solver pipeline names (Tasks 9-12) live in `app/routing/solver.py`; mock data access only through `app/routing/mock_data.py`.
@@ -98,7 +101,7 @@ config.py is FIXED on feature/app-factory (blob 3f8c09f): class Config, SECRET_K
 - `git add` snapshots at that moment; re-add after editing. Check `git status` for leftover unstaged deletions before committing.
 - A folder with `__init__.py` is a package named after the folder; typos in folder names break imports.
 - Python is case-sensitive: `config` vs `Config`.
-- Long git output opens a pager showing `(END)`; press `q`.
+- Long git output opens a pager (`less`) showing `(END)` or `~` lines; press `q`. While it is open, keystrokes go to `less`, not the shell: `s` saves a stray file named after whatever you type next. Prefer `git --no-pager ...`. Delete a stray file with a wildcard, e.g. `del "e --short HEAD*config.py"`.
 - A filename starting with `-` needs `--` before it (`del -- -files`). A mistyped `>` redirect can create stray files, so run `git status` before every commit.
 - Red blocks in `git diff` are trailing whitespace; `\ No newline at end of file` means the last line has no final Enter; PEP 8 wants two blank lines before a top-level class.
 - The LF/CRLF warning on Windows (autocrlf) is harmless; git converts line endings itself.
@@ -106,9 +109,14 @@ config.py is FIXED on feature/app-factory (blob 3f8c09f): class Config, SECRET_K
 - If two diffs show the same `index a..b` hash, the file did not change (the edit was not saved).
 - A clean `git branch -d` plus a two-line graph in `git log --graph` confirms a merge commit (no squash or rebase).
 - Editing in GitHub's web editor commits straight to `main`; run `git fetch`, then `git pull` (fast-forward) before branching.
+- `ImportError: cannot import name X` means Python found the module but the name is not inside it. Check the file's content and which branch you are on before suspecting anything else.
+- A branch only holds the commits that existed when it was created. New work on `main` (like `docs/`) arrives with `git merge origin/main -m "merge: ..."`. Check with `git fetch`, then `git ls-tree --name-only origin/main` versus `HEAD`.
+- `db = SQLAlchemy()` lives unattached in `app/extensions.py`; `db.init_app(app)` attaches it inside `create_app()`. This avoids circular imports and lets tests build their own app.
+- A 404 at `/` is correct while no routes exist. A `/favicon.ico` 404 is the browser asking for a tab icon; ignore it.
+- Write the PR description in your own words even when working solo. It is the permanent record of why (PR #4 was merged with none).
 
 ## 8. Open items
-1. Task 1 remaining: `extensions.py`, `create_app`, `run.py`, boot the app; then push `feature/app-factory` (`cc19228` is unpushed) and open the PR.
-2. Delete `origin/fix/project-skeleton` on GitHub and run `git fetch --prune`.
-3. Tracker start date is 2026-12-07; re-baseline if the pace differs.
+1. Task 2 next: branch `feature/blueprints` from an up-to-date `main` (`git switch main`, `git pull`, `git status`).
+2. Tracker start date is 2026-12-07 but Task 1 finished on 19 Dec; re-baseline cell B2 or accept the lag.
+3. `feature/distance-heuristic` is still at `9277be7`; update it from `main` before Task 4.
 4. `findstr` is not recognized on this machine (`C:\Windows\System32` is probably missing from PATH); use git or VS Code search instead.
