@@ -9,7 +9,7 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
-    #Attach the unattached db tool to THIS app (the "insert the SIM" step)
+    # Attach the unattached db tool to THIS app (the "insert the SIM" step)
     db.init_app(app)
 
     return app
