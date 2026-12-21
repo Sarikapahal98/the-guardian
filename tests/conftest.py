@@ -15,4 +15,3 @@ def app():
 def client(app):
     """A fake browser bound to that app."""
     return app.test_client()
-

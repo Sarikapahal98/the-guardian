@@ -3,4 +3,3 @@ def test_health_return_ok(client):
 
     assert response.status_code == 200
     assert response.get_json() == {"status": "ok"}
-    
