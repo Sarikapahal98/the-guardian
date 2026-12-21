@@ -23,12 +23,13 @@ Each task: **Branch** | **In** (inputs) | **Out** (expected outputs) | **Files**
 - Sub-steps: (a) config.py DONE (cc19228). (b) extensions.py DONE (c22c55e). (c) create_app() DONE (5288343, style fix 050c975). (d) run.py DONE (a5ef61b). (e) first boot DONE: dev server runs, 404 at / as expected. Merged via PR #4 (merge commit 64cc76a); 837aa7f brought main (docs/) into the branch.
 - Done when: `python config`-import check prints `sqlite:///guardian.db`; the dev server starts with no traceback (a 404 at `/` is expected, no routes yet).
 
-### Task 2: Blueprints wiring (Day 2)
+### Task 2: Blueprints wiring **[DONE]** (Day 2)
 - Branch: `feature/blueprints`
 - In: Task 1 merged.
 - Out: `routing`, `chatbot`, `layover` Blueprints registered in `create_app`; a `/health` route returning 200; first pytest using Flask's test client and an app fixture.
-- Files: `app/routing/__init__.py`, `app/routing/routes.py`, `app/chatbot/__init__.py`, `app/chatbot/routes.py`, `app/layover/__init__.py`, `app/layover/routes.py`, `app/__init__.py`, `tests/conftest.py`, `tests/test_app.py`.
+- Files: `app/routing/__init__.py`, `app/routing/routes.py`, `app/chatbot/__init__.py`, `app/chatbot/routes.py`, `app/layover/__init__.py`, `app/layover/routes.py`, `app/__init__.py`, `tests/conftest.py`, `tests/test_app.py`, `pytest.ini`.
 - Done when: `pytest` passes and `/health` returns 200 in the browser.
+- Result: Blueprints routing, chatbot, layover registered in create_app in that order; /health lives in the routing Blueprint; fixtures app and client in tests/conftest.py; 1 passed.
 
 ### Task 3: Data layer and ER draft (Day 3)
 - Branch: `feature/data-models`

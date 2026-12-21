@@ -22,39 +22,56 @@
   - `218ae2d` Merge pull request #3 from docs/fix-state-notes (merge commit; four docs commits refreshing the two docs)
   - `837aa7f` merge: bring main into feature/app-factory (on the feature branch; brought docs/ in)
   - `64cc76a` Merge pull request #4 from feature/app-factory (merge commit; Task 1: Config, db, create_app, run.py)
+  - - `da64040` docs: update roadmap and state after Task 1 (commit on `docs/task1-state`)
+  - `86da736` Merge pull request #5 from docs/task1-state (merge commit; `main` was here when Task 2 started)
 - Task 1 commits on main via PR #4: `cc19228`, `c22c55e`, `5288343`, `a5ef61b`, `050c975`
-- Branches: `main` (at `64cc76a`, in sync with origin); `feature/distance-heuristic` (still at `9277be7`, reserved for Tasks 4-5, must be updated from `main` before use). `feature/app-factory` was merged and deleted locally and on GitHub. No other remote branches.
+
+- Task 2 commits on `feature/blueprints` (branched from `86da736`):
+  - `0d0bd7d` feat: add routing blueprint with /health route
+  - `dd9739c` feat: add chatbot blueprint
+  - `cb36a14` feat: add layover blueprint
+  - `91f5306` feat: register blueprints in create_app
+  - `f3a3ad2` chore: add pytest.ini so tests can import the app package
+  - `35196b6` test: add app fixtures and /health test
+  - `3d6ede4` style: remove trailing blank lines in tests
+  - the last commit on the branch is `docs: update roadmap and state after Task 2`
+- Branches: `main` (at `86da736`, in sync with origin); `feature/blueprints` (Task 2, goes to PR #6); `feature/distance-heuristic` (still at `9277be7`, reserved for Tasks 4-5, must be updated from `main` before use).
+- `feature/app-factory` was merged and deleted locally and on GitHub. No other remote branches.
 - Conventions: commit message `type: description`; branches `feature/...` / `fix/...` / `docs/...`; PRs merged with "Create a merge commit".
 
 ## 3. Repository layout (`git ls-files` on `main`, as verified)
 ```
 .gitignore
 README.md                  (empty)
-config.py                  (written, Task 1)
-requirements.txt           (17 pinned packages, verified)
-run.py                     (written, Task 1)
-app/__init__.py            (app/__init__.py            (written, Task 1: create_app))
-app/extensions.py          (app/extensions.py          (written, Task 1: db))
+config.py                  (Task 1)
+pytest.ini                 (Task 2: pythonpath = ., testpaths = tests)
+requirements.txt           (17 pinned packages)
+run.py                     (Task 1)
+app/__init__.py            (Tasks 1-2: create_app, registers the three Blueprints)
+app/extensions.py          (Task 1: db)
 app/models.py              (empty)
-app/routing/__init__.py    (empty)
+app/routing/__init__.py    (Task 2: exports bp)
+app/routing/routes.py      (Task 2: bp + /health)
 app/routing/distance.py    (empty)
 app/routing/mock_data.py   (empty)
-app/routing/routes.py      (empty)
 app/routing/solver.py      (empty)
-app/chatbot/__init__.py    (empty)
+app/chatbot/__init__.py    (Task 2: exports bp)
+app/chatbot/routes.py      (Task 2: bp, no routes yet)
 app/chatbot/intents.py     (empty)
-app/chatbot/routes.py      (empty)
-app/layover/__init__.py    (empty)
-app/layover/routes.py      (empty)
+app/layover/__init__.py    (Task 2: exports bp)
+app/layover/routes.py      (Task 2: bp, no routes yet)
 app/static/.gitkeep
 app/templates/.gitkeep
 data/.gitkeep
+diagrams/.gitkeep
 docs/02_STEP_BY_STEP_ROADMAP.md
 docs/03_CURRENT_STATE_AND_CODE.md
-diagrams/.gitkeep
 tests/.gitkeep
+tests/conftest.py          (Task 2: fixtures app, client)
+tests/test_app.py          (Task 2: test_health_return_ok)
+
 ```
-All other Python files are still empty (verified 19 Dec 2026).
+All other Python files are still empty (verified 20 Dec 2026).
 
 - Docs: `docs/02_STEP_BY_STEP_ROADMAP.md` and `docs/03_CURRENT_STATE_AND_CODE.md` are tracked on `main`. `01_MASTER_BLUEPRINT.md` stays in Project Knowledge only.
 
@@ -90,6 +107,25 @@ config.py is on main (blob 3f8c09f): class Config, SECRET_KEY from env with fall
 - Models: `Trip`, `Leg`, `Itinerary` in `app/models.py` (legs separate from itineraries); fields defined in Task 3.
 - Solver pipeline names (Tasks 9-12) live in `app/routing/solver.py`; mock data access only through `app/routing/mock_data.py`.
 - Tests under `tests/`, run with `pytest`; no live API calls in tests.
+**Task 2 contracts (written, verified: `pytest -v` shows 1 passed):**
+- Each Blueprint package exports `bp`: `from app.routing import bp`, `from app.chatbot import bp`, `from app.layover import bp`. The Blueprint is defined in the package's `routes.py` and re-exported from `__init__.py`. Names are `"routing"`, `"chatbot"`, `"layover"`.
+- `app/routing/routes.py`:
+```python
+from flask import Blueprint
+
+bp = Blueprint("routing", __name__)
+
+
+@bp.route("/health")
+def health():
+    """Tiny endpoint that proves the app is up."""
+    return {"status": "ok"}, 200
+```
+- `create_app` imports the three as `routing_bp`, `chatbot_bp`, `layover_bp` and calls `app.register_blueprint(...)` for each, in that order, after `db.init_app(app)` and before `return app`.
+- `GET /health` returns `{"status": "ok"}` with status 200 (verified in the browser at http://127.0.0.1:5000/health). It lives in the routing Blueprint; this is a design choice that can move later. The chatbot and layover Blueprints have no routes until Tasks 16 and 19.
+- `tests/conftest.py` defines fixture `app` (builds `create_app()` and sets `TESTING=True`) and fixture `client` (`app.test_client()`).
+- `pytest.ini` at the project root sets `pythonpath = .` and `testpaths = tests`.
+- Tests run with plain `pytest -v` from the project root, with the venv active.
 
 ## 6. Artifacts and references
 - Living notes doc (Claude Doc): "The Guardian - Developer Notes", https://claude.ai/artifact/HxG4jNZsDGBYX6w6vqeGmw : cheat sheet, concepts, debugging log, commit log, and a Step-by-step log with the user's screenshots inline.
@@ -114,9 +150,17 @@ config.py is on main (blob 3f8c09f): class Config, SECRET_KEY from env with fall
 - `db = SQLAlchemy()` lives unattached in `app/extensions.py`; `db.init_app(app)` attaches it inside `create_app()`. This avoids circular imports and lets tests build their own app.
 - A 404 at `/` is correct while no routes exist. A `/favicon.ico` 404 is the browser asking for a tab icon; ignore it.
 - Write the PR description in your own words even when working solo. It is the permanent record of why (PR #4 was merged with none).
+- Plain `pytest` puts the folder of `conftest.py` (`tests\`) on `sys.path`, not the project root, so `from app import create_app` fails with `ModuleNotFoundError: No module named 'app'`. `python -m pytest` works because it adds the current folder. The permanent fix is `pythonpath = .` in `pytest.ini`.
+- `git commit` records only what is staged: committing before `git add` fails with "no changes added to commit".
+- `...` in instructions is a placeholder, not code; replace it with the real argument.
+- A Blueprint is a bundle of routes that cannot run alone; `app.register_blueprint(bp)` plugs it into the app. Import each `bp` under a distinct alias (`routing_bp`, ...) so the names do not overwrite each other.
+- A fixture is a function marked `@pytest.fixture`; a test receives it by listing its name as a parameter. Fixtures in `tests/conftest.py` are found automatically.
+- A trailing blank line shows as a lone `+` or `-` in `git diff`. A removed line followed by `\ No newline at end of file` means the old last line had no newline.
+- `git status` before a push says "up to date" only against the last fetch; run `git fetch` first.
 
 ## 8. Open items
-1. Task 2 next: branch `feature/blueprints` from an up-to-date `main` (`git switch main`, `git pull`, `git status`).
-2. Tracker start date is 2026-12-07 but Task 1 finished on 19 Dec; re-baseline cell B2 or accept the lag.
+1. Task 3 next: branch `feature/data-models` from an up-to-date `main` (`git switch main`, `git pull`, `git status`).
+2. Tracker start date is 2026-12-07 but Task 2 finished on 21 Dec; re-baseline cell B2 or accept the lag.
 3. `feature/distance-heuristic` is still at `9277be7`; update it from `main` before Task 4.
 4. `findstr` is not recognized on this machine (`C:\Windows\System32` is probably missing from PATH); use git or VS Code search instead.
+5. Parked: add a test that an unknown URL returns 404.
