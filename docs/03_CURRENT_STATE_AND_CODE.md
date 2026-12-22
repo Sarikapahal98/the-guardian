@@ -24,6 +24,8 @@
   - `64cc76a` Merge pull request #4 from feature/app-factory (merge commit; Task 1: Config, db, create_app, run.py)
   - - `da64040` docs: update roadmap and state after Task 1 (commit on `docs/task1-state`)
   - `86da736` Merge pull request #5 from docs/task1-state (merge commit; `main` was here when Task 2 started)
+  - `e352569` Merge pull request #6 from feature/blueprints (merge commit; Task 2: Blueprints, /health, first pytest)
+  - PR #7 (`docs/task2-state`): docs-only, records the Task 2 merge; its own merge commit is recorded in the Task 3 docs update.
 - Task 1 commits on main via PR #4: `cc19228`, `c22c55e`, `5288343`, `a5ef61b`, `050c975`
 
 - Task 2 commits on `feature/blueprints` (branched from `86da736`):
@@ -34,8 +36,8 @@
   - `f3a3ad2` chore: add pytest.ini so tests can import the app package
   - `35196b6` test: add app fixtures and /health test
   - `3d6ede4` style: remove trailing blank lines in tests
-  - the last commit on the branch is `docs: update roadmap and state after Task 2`
-- Branches: `main` (at `86da736`, in sync with origin); `feature/blueprints` (Task 2, goes to PR #6); `feature/distance-heuristic` (still at `9277be7`, reserved for Tasks 4-5, must be updated from `main` before use).
+  - `9f8ec5e` docs: update roadmap and state after Task 2 (last commit on the branch)
+- Branches: `main` (last code merge `e352569`, PR #6; docs-only PRs after it are recorded in the next update, so `git log` is the source of truth for the exact tip); `feature/distance-heuristic` (still at `9277be7`, reserved for Tasks 4-5, must be updated from `main` before use). `feature/blueprints` was merged and deleted locally and on GitHub.
 - `feature/app-factory` was merged and deleted locally and on GitHub. No other remote branches.
 - Conventions: commit message `type: description`; branches `feature/...` / `fix/...` / `docs/...`; PRs merged with "Create a merge commit".
 
@@ -157,6 +159,9 @@ def health():
 - A fixture is a function marked `@pytest.fixture`; a test receives it by listing its name as a parameter. Fixtures in `tests/conftest.py` are found automatically.
 - A trailing blank line shows as a lone `+` or `-` in `git diff`. A removed line followed by `\ No newline at end of file` means the old last line had no newline.
 - `git status` before a push says "up to date" only against the last fetch; run `git fetch` first.
+- `git diff` does not list untracked files, so an empty diff on brand-new files is expected; use `git status` to see them.
+- `git --no-pager grep -n "<text>" HEAD -- <path>` proves what a commit really contains, without opening the file.
+- Pressing Enter at the end of a file can leave an invisible auto-indent line; the diff shows it as `-` followed by `\ No newline at end of file`.
 
 ## 8. Open items
 1. Task 3 next: branch `feature/data-models` from an up-to-date `main` (`git switch main`, `git pull`, `git status`).
@@ -164,3 +169,4 @@ def health():
 3. `feature/distance-heuristic` is still at `9277be7`; update it from `main` before Task 4.
 4. `findstr` is not recognized on this machine (`C:\Windows\System32` is probably missing from PATH); use git or VS Code search instead.
 5. Parked: add a test that an unknown URL returns 404.
+6. PR #6 was merged with no description; edit it on GitHub (pencil icon) in your own words.
