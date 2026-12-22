@@ -30,6 +30,7 @@ Each task: **Branch** | **In** (inputs) | **Out** (expected outputs) | **Files**
 - Files: `app/routing/__init__.py`, `app/routing/routes.py`, `app/chatbot/__init__.py`, `app/chatbot/routes.py`, `app/layover/__init__.py`, `app/layover/routes.py`, `app/__init__.py`, `tests/conftest.py`, `tests/test_app.py`, `pytest.ini`.
 - Done when: `pytest` passes and `/health` returns 200 in the browser.
 - Result: Blueprints routing, chatbot, layover registered in create_app in that order; /health lives in the routing Blueprint; fixtures app and client in tests/conftest.py; 1 passed.
+- Merged via PR #6 (merge commit e352569); feature/blueprints deleted locally and on GitHub.
 
 ### Task 3: Data layer and ER draft (Day 3)
 - Branch: `feature/data-models`
