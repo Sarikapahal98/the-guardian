@@ -39,3 +39,28 @@ class Itinerary(db.Model):
     trip_id: Mapped[int] = mapped_column(db.ForeignKey("trip.id"))
 
     trip: Mapped["Trip"] = relationship(back_populates="itineraries")
+
+    legs: Mapped[list["Leg"]] = relationship(
+        back_populates="itinerary", cascade="all, delete-orphan", order_by="Leg.sequence"
+    )
+
+
+class Leg(db.Model):
+    """One segment of an itinerary, such as a cab ride or a flight."""
+
+    __tablename__ = "leg"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    itinerary_id: Mapped[int] = mapped_column(db.ForeignKey("itinerary.id"))
+
+    sequence: Mapped[int]
+    segment: Mapped[str] = mapped_column(db.String(20))
+    mode: Mapped[str] = mapped_column(db.String(20))
+    from_place: Mapped[str] = mapped_column(db.String(120))
+    to_place: Mapped[str] = mapped_column(db.String(120))
+    depart_at: Mapped[datetime]
+    arrive_at: Mapped[datetime]
+    cost_inr: Mapped[int]
+    service_name: Mapped[str | None] = mapped_column(db.String(80))
+
+    itinerary: Mapped["Itinerary"] = relationship(back_populates="legs")
