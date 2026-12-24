@@ -25,9 +25,9 @@
   - - `da64040` docs: update roadmap and state after Task 1 (commit on `docs/task1-state`)
   - `86da736` Merge pull request #5 from docs/task1-state (merge commit; `main` was here when Task 2 started)
   - `e352569` Merge pull request #6 from feature/blueprints (merge commit; Task 2: Blueprints, /health, first pytest)
-  - PR #7 (`docs/task2-state`): docs-only, records the Task 2 merge; its own merge commit is recorded in the Task 3 docs update.
+  - `b2d9a50` Merge pull request #7 from docs/task2-state (docs-only, records the Task 2 merge)
+  - `4ac0bfc` Merge pull request #8 from feature/data-models (Task 3: models, ER draft)
 - Task 1 commits on main via PR #4: `cc19228`, `c22c55e`, `5288343`, `a5ef61b`, `050c975`
-
 - Task 2 commits on `feature/blueprints` (branched from `86da736`):
   - `0d0bd7d` feat: add routing blueprint with /health route
   - `dd9739c` feat: add chatbot blueprint
@@ -37,7 +37,9 @@
   - `35196b6` test: add app fixtures and /health test
   - `3d6ede4` style: remove trailing blank lines in tests
   - `9f8ec5e` docs: update roadmap and state after Task 2 (last commit on the branch)
-- Branches: `main` (last code merge `e352569`, PR #6; docs-only PRs after it are recorded in the next update, so `git log` is the source of truth for the exact tip); `feature/distance-heuristic` (still at `9277be7`, reserved for Tasks 4-5, must be updated from `main` before use). `feature/blueprints` was merged and deleted locally and on GitHub.
+- Task 3 commits on main via PR #8: `133799c`, `cf3be9d`, `ac658dc`, `111b69f`
+- The Task 3 docs PR's own merge commit is recorded in the Task 4 docs update.
+- Branches: `main` (last code merge 4ac0bfc, PR #8; docs-only PRs after it are recorded in the next update, so `git log` is the source of truth for the exact tip); `feature/distance-heuristic` (still at `9277be7`, reserved for Tasks 4-5, must be updated from `main` before use). `feature/blueprints` was merged and deleted locally and on GitHub. `feature/data-models` was merged and deleted locally and on GitHub.
 - `feature/app-factory` was merged and deleted locally and on GitHub. No other remote branches.
 - Conventions: commit message `type: description`; branches `feature/...` / `fix/...` / `docs/...`; PRs merged with "Create a merge commit".
 
@@ -51,7 +53,7 @@ requirements.txt           (17 pinned packages)
 run.py                     (Task 1)
 app/__init__.py            (Tasks 1-2: create_app, registers the three Blueprints)
 app/extensions.py          (Task 1: db)
-app/models.py              (empty)
+app/models.py              (Task 3: Trip, Itinerary, Leg)
 app/routing/__init__.py    (Task 2: exports bp)
 app/routing/routes.py      (Task 2: bp + /health)
 app/routing/distance.py    (empty)
@@ -66,6 +68,7 @@ app/static/.gitkeep
 app/templates/.gitkeep
 data/.gitkeep
 diagrams/.gitkeep
+diagrams/er_diagram.md     (Task 3: ER draft)
 docs/02_STEP_BY_STEP_ROADMAP.md
 docs/03_CURRENT_STATE_AND_CODE.md
 tests/.gitkeep
@@ -103,10 +106,10 @@ class Config:
 config.py is on main (blob 3f8c09f): class Config, SECRET_KEY from env with fallback, SQLALCHEMY_DATABASE_URI = "sqlite:///guardian.db", two blank lines before the class, ends with a newline. Verified printing sqlite:///guardian.db.
 **Contracts (extensions.py, create_app and run.py written in Task 1; the rest still planned, keep consistent):**
 - `app/extensions.py` exports `db = SQLAlchemy()`.  Written (c22c55e).
-- `app/__init__.py` exposes `create_app(config_class=Config)` (written, 5288343): builds `Flask(__name__)`, loads config with `app.config.from_object(config_class)`, calls `db.init_app(app)`, returns the app. Blueprints are NOT registered yet (Task 2).
+- `app/__init__.py` exposes `create_app(config_class=Config)` (written, 5288343): builds `Flask(__name__)`, loads config with `app.config.from_object(config_class)`, calls `db.init_app(app)`, returns the app. Blueprints are registered (Task 2).
 - `run.py` calls `create_app()` at module level and runs `app.run(debug=True)` under `if __name__ == "__main__":` (written, a5ef61b).
 - Blueprint names: `routing`, `chatbot`, `layover`; imports like `from app.routing import ...`.
-- Models: `Trip`, `Leg`, `Itinerary` in `app/models.py` (legs separate from itineraries); fields defined in Task 3.
+- Models (written, Task 3): Trip 1-many Itinerary 1-many Leg in `app/models.py`. Deletes cascade; `Itinerary.legs` is ordered by `sequence`. Money is whole rupees (`budget_inr`, `cost_inr`), times are naive IST, totals are calculated from legs. Tables are made with `db.create_all()`, which does not alter existing tables.
 - Solver pipeline names (Tasks 9-12) live in `app/routing/solver.py`; mock data access only through `app/routing/mock_data.py`.
 - Tests under `tests/`, run with `pytest`; no live API calls in tests.
 **Task 2 contracts (written, verified: `pytest -v` shows 1 passed):**
@@ -164,9 +167,8 @@ def health():
 - Pressing Enter at the end of a file can leave an invisible auto-indent line; the diff shows it as `-` followed by `\ No newline at end of file`.
 
 ## 8. Open items
-1. Task 3 next: branch `feature/data-models` from an up-to-date `main` (`git switch main`, `git pull`, `git status`).
+1. Task 4 next: update feature/distance-heuristic from main first.
 2. Tracker start date is 2026-12-07 but Task 2 finished on 21 Dec; re-baseline cell B2 or accept the lag.
-3. `feature/distance-heuristic` is still at `9277be7`; update it from `main` before Task 4.
+3. Parked: group booking (SRS REQ-3.3) has no table or roadmap task.
 4. `findstr` is not recognized on this machine (`C:\Windows\System32` is probably missing from PATH); use git or VS Code search instead.
 5. Parked: add a test that an unknown URL returns 404.
-6. PR #6 was merged with no description; edit it on GitHub (pencil icon) in your own words.

@@ -32,12 +32,14 @@ Each task: **Branch** | **In** (inputs) | **Out** (expected outputs) | **Files**
 - Result: Blueprints routing, chatbot, layover registered in create_app in that order; /health lives in the routing Blueprint; fixtures app and client in tests/conftest.py; 1 passed.
 - Merged via PR #6 (merge commit e352569); feature/blueprints deleted locally and on GitHub.
 
-### Task 3: Data layer and ER draft (Day 3)
+### Task 3: Data layer and ER draft **[DONE]** (Day 3)
 - Branch: `feature/data-models`
 - In: Tasks 1-2 merged.
 - Out: SQLAlchemy models `Trip`, `Leg`, `Itinerary` (legs modeled separately from itineraries); tables created in an app context; first ER diagram draft.
 - Files: `app/models.py`, `app/extensions.py` (if needed), `diagrams/er_diagram.*`.
 - Done when: a Python shell session creates tables, inserts an itinerary with legs, and queries it back; ER diagram committed.
+- Result: Trip, Itinerary, Leg models in app/models.py; tables created, rows inserted and queried back in a shell; ER draft in diagrams/er_diagram.md.
+- Merged via PR #8 (merge commit 4ac0bfc); feature/data-models deleted locally and on GitHub.
 
 ### Task 4: Nominatim geocoding (Day 4)
 - Branch: `feature/distance-heuristic` (already exists at `9277be7`; update it from `main` first, or recreate)
