@@ -1,4 +1,6 @@
 """Turn place names into coordinates using Nominatim."""
+import time
+
 import requests
 
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
@@ -6,6 +8,20 @@ HEADERS = {
     "User-Agent": "the-guardian/0.1 (https://github.com/sarikapahal98/the-guardian)"
 }
 TIMEOUT_SECONDS = 10
+
+MIN_SECONDS_BETWEEN_REQUESTS = 1.0
+
+_last_request_at = None
+
+
+def _wait_for_turn():
+    """Pause so requests stay one second apart, as Nominatim requires."""
+    global _last_request_at
+    if _last_request_at is not None:
+        elapsed = time.monotonic() - _last_request_at
+        if elapsed < MIN_SECONDS_BETWEEN_REQUESTS:
+            time.sleep(MIN_SECONDS_BETWEEN_REQUESTS - elapsed)
+    _last_request_at = time.monotonic()
 
 
 class GeocodingError(Exception):
@@ -18,6 +34,7 @@ def geocode(place_name):
         raise GeocodingError("Please enter a place name.")
 
     params = {"q": place_name.strip(), "format": "jsonv2", "limit": 1}
+    _wait_for_turn()
     try:
         response = requests.get(
             NOMINATIM_URL,
