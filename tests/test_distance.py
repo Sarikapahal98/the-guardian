@@ -9,6 +9,16 @@ from app.routing.distance import HEADERS, GeocodingError, geocode
 GET = "app.routing.distance.requests.get"
 
 
+@pytest.fixture(autouse=True)
+def fake_clock(monkeypatch):
+    """Replace the clock so no test really sleeps."""
+    clock = Mock()
+    clock.monotonic.return_value = 100.0
+    monkeypatch.setattr("app.routing.distance.time", clock)
+    monkeypatch.setattr("app.routing.distance._last_request_at", None)
+    return clock
+
+
 def test_geocode_returns_floats():
     fake = Mock()
     fake.json.return_value = [{"lat": "30.73", "lon": "76.77"}]
@@ -52,3 +62,16 @@ def test_geocode_blank_name_makes_no_request():
             geocode("   ")
 
     mock_get.assert_not_called()
+
+
+def test_second_request_waits_for_rest_of_second(fake_clock):
+    fake = Mock()
+    fake.json.return_value = [{"lat": "1", "lon": "2"}]
+    fake_clock.monotonic.side_effect = [100.0, 100.25, 101.0]
+
+    with patch(GET, return_value=fake):
+        geocode("Delhi")
+        fake_clock.sleep.assert_not_called()
+        geocode("Agra")
+
+    fake_clock.sleep.assert_called_once_with(0.75)
