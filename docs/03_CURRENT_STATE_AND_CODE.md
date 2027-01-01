@@ -6,8 +6,7 @@
 - Windows, Command Prompt, VS Code. Project root: `C:\Users\sarik\the-guardian`.
 - Python 3.13.7. Venv at `venv\` (activate: `venv\Scripts\activate`; prompt shows `(venv)`).
 - `tree` is not recognized on this machine; use `git ls-files`.
-- Installed (pinned in `requirements.txt`): blinker 1.9.0, click 8.5.0, colorama 0.4.6, Flask 3.1.3, Flask-SQLAlchemy 3.1.1, greenlet 3.5.6, iniconfig 2.3.0, itsdangerous 2.2.0, Jinja2 3.1.6, MarkupSafe 3.0.3, packaging 26.3, pluggy 1.6.0, Pygments 2.21.0, pytest 9.1.1, SQLAlchemy 2.0.54, typing_extensions 4.16.0, Werkzeug 3.1.8.
-- NOT yet installed: `requests` (needed in Task 4).
+- Installed (pinned in `requirements.txt`): blinker 1.9.0, click 8.5.0, colorama 0.4.6, Flask 3.1.3, Flask-SQLAlchemy 3.1.1, greenlet 3.5.6, iniconfig 2.3.0, itsdangerous 2.2.0, Jinja2 3.1.6, MarkupSafe 3.0.3, packaging 26.3, pluggy 1.6.0, Pygments 2.21.0, pytest 9.1.1, SQLAlchemy 2.0.54, typing_extensions 4.16.0, Werkzeug 3.1.8, certifi 2026.11.20, charset-normalizer 3.5.3, idna 3.22, requests 2.34.2, urllib3 2.8.1
 
 ## 2. Git and GitHub state
 - Remote `origin` = GitHub repo `the-guardian`. Default branch `main`.
@@ -27,6 +26,9 @@
   - `e352569` Merge pull request #6 from feature/blueprints (merge commit; Task 2: Blueprints, /health, first pytest)
   - `b2d9a50` Merge pull request #7 from docs/task2-state (docs-only, records the Task 2 merge)
   - `4ac0bfc` Merge pull request #8 from feature/data-models (Task 3: models, ER draft)
+  - `e667b91` Merge pull request #9 from docs/task3-state (docs-only)
+  - `c76d113` Merge pull request #10 from feature/distance-heuristic (Task 4: geocoding)
+- Task 4 commits on main via PR #10: `5e7fa71`, `189f125`, `0bd65ba`, `9203129`, `9567702`
 - Task 1 commits on main via PR #4: `cc19228`, `c22c55e`, `5288343`, `a5ef61b`, `050c975`
 - Task 2 commits on `feature/blueprints` (branched from `86da736`):
   - `0d0bd7d` feat: add routing blueprint with /health route
@@ -39,7 +41,7 @@
   - `9f8ec5e` docs: update roadmap and state after Task 2 (last commit on the branch)
 - Task 3 commits on main via PR #8: `133799c`, `cf3be9d`, `ac658dc`, `111b69f`
 - The Task 3 docs PR's own merge commit is recorded in the Task 4 docs update.
-- Branches: `main` (last code merge 4ac0bfc, PR #8; docs-only PRs after it are recorded in the next update, so `git log` is the source of truth for the exact tip); `feature/distance-heuristic` (still at `9277be7`, reserved for Tasks 4-5, must be updated from `main` before use). `feature/blueprints` was merged and deleted locally and on GitHub. `feature/data-models` was merged and deleted locally and on GitHub.
+- Branches: `main` (last code merge c76d113, PR #10; docs-only PRs after it are recorded in the next update, so `git log` is the source of truth for the exact tip). `feature/distance-heuristic` was merged and deleted locally and on GitHub; recreate it from `main` for Task 5. `feature/blueprints` and `feature/data-models` were merged and deleted too.
 - `feature/app-factory` was merged and deleted locally and on GitHub. No other remote branches.
 - Conventions: commit message `type: description`; branches `feature/...` / `fix/...` / `docs/...`; PRs merged with "Create a merge commit".
 
@@ -49,14 +51,14 @@
 README.md                  (empty)
 config.py                  (Task 1)
 pytest.ini                 (Task 2: pythonpath = ., testpaths = tests)
-requirements.txt           (17 pinned packages)
+requirements.txt           (22 pinned packages)
 run.py                     (Task 1)
 app/__init__.py            (Tasks 1-2: create_app, registers the three Blueprints)
 app/extensions.py          (Task 1: db)
 app/models.py              (Task 3: Trip, Itinerary, Leg)
 app/routing/__init__.py    (Task 2: exports bp)
 app/routing/routes.py      (Task 2: bp + /health)
-app/routing/distance.py    (empty)
+app/routing/distance.py    (Task 4: geocode)
 app/routing/mock_data.py   (empty)
 app/routing/solver.py      (empty)
 app/chatbot/__init__.py    (Task 2: exports bp)
@@ -74,6 +76,7 @@ docs/03_CURRENT_STATE_AND_CODE.md
 tests/.gitkeep
 tests/conftest.py          (Task 2: fixtures app, client)
 tests/test_app.py          (Task 2: test_health_return_ok)
+tests/test_distance.py     (Task 4: geocode and rate limiter tests)
 
 ```
 All other Python files are still empty (verified 20 Dec 2026).
@@ -131,6 +134,7 @@ def health():
 - `tests/conftest.py` defines fixture `app` (builds `create_app()` and sets `TESTING=True`) and fixture `client` (`app.test_client()`).
 - `pytest.ini` at the project root sets `pythonpath = .` and `testpaths = tests`.
 - Tests run with plain `pytest -v` from the project root, with the venv active.
+- `app/routing/distance.py` (Task 4): `geocode(place_name)` returns `(lat, lon)` floats and raises `GeocodingError`. Requests are spaced 1 second apart within one process. Tests fake `requests.get` and the clock.
 
 ## 6. Artifacts and references
 - Living notes doc (Claude Doc): "The Guardian - Developer Notes", https://claude.ai/artifact/HxG4jNZsDGBYX6w6vqeGmw : cheat sheet, concepts, debugging log, commit log, and a Step-by-step log with the user's screenshots inline.
@@ -167,7 +171,7 @@ def health():
 - Pressing Enter at the end of a file can leave an invisible auto-indent line; the diff shows it as `-` followed by `\ No newline at end of file`.
 
 ## 8. Open items
-1. Task 4 next: update feature/distance-heuristic from main first.
+1. Task 5 next: OSRM road distance and range classification.
 2. Tracker start date is 2026-12-07 but Task 2 finished on 21 Dec; re-baseline cell B2 or accept the lag.
 3. Parked: group booking (SRS REQ-3.3) has no table or roadmap task.
 4. `findstr` is not recognized on this machine (`C:\Windows\System32` is probably missing from PATH); use git or VS Code search instead.

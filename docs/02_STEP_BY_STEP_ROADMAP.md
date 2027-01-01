@@ -41,15 +41,17 @@ Each task: **Branch** | **In** (inputs) | **Out** (expected outputs) | **Files**
 - Result: Trip, Itinerary, Leg models in app/models.py; tables created, rows inserted and queried back in a shell; ER draft in diagrams/er_diagram.md.
 - Merged via PR #8 (merge commit 4ac0bfc); feature/data-models deleted locally and on GitHub.
 
-### Task 4: Nominatim geocoding (Day 4)
+### Task 4: Nominatim geocoding **[DONE]** (Day 4)
 - Branch: `feature/distance-heuristic` (already exists at `9277be7`; update it from `main` first, or recreate)
 - In: Tasks 1-3 merged; `pip install requests` then re-run `pip freeze > requirements.txt` (Command Prompt).
 - Out: `geocode(place_name) -> (lat, lon)` with User-Agent, timeout, and a clear error for "not found"; tests with a mocked HTTP response.
 - Files: `app/routing/distance.py`, `tests/test_distance.py`, `requirements.txt`.
 - Done when: a real call geocodes two Indian cities by hand; unit tests pass without network.
+- Result: geocode(place_name) returns (lat, lon) floats or raises GeocodingError; limited to one request per second; Chandigarh and Delhi checked live; 7 tests pass without network.
+- Merged via PR #10 (merge commit c76d113); feature/distance-heuristic deleted locally and on GitHub.
 
 ### Task 5: OSRM road distance and range classification (Day 5)
-- Branch: `feature/distance-heuristic` (continues)
+- Branch: `feature/distance-heuristic` (recreate from `main`)
 - In: Task 4.
 - Out: `road_distance(a, b) -> (km, minutes)`; `classify_trip(km) -> Short | Medium | Long` using thresholds from `project_explanation.docx`.
 - Files: `app/routing/distance.py`, `tests/test_distance.py`.
